@@ -1,0 +1,171 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Measurement Uncertainty Calculator | Quality Engineering Tools</title><meta name="description" content="Calculate Type A and Type B components, build an uncertainty budget and estimate combined and expanded uncertainty."><link rel="canonical" href="https://hoonkj.github.io/measurement-uncertainty-calculator/en.html"><link rel="alternate" hreflang="ko" href="https://hoonkj.github.io/measurement-uncertainty-calculator/"><link rel="alternate" hreflang="en" href="https://hoonkj.github.io/measurement-uncertainty-calculator/en.html"><style>*{box-sizing:border-box} :root{--navy:#123347;--ink:#203b4b;--muted:#597080;--teal:#086b69;--line:#dae5e9;--bg:#f1f6f7}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Malgun Gothic",sans-serif}header{background:var(--navy);color:#fff;padding:26px 20px 34px}.wrap,main{max-width:1240px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{letter-spacing:1.7px;font-size:12px;font-weight:700;color:#b6e3df}.lang{color:white;border:1px solid #7aa2ad;text-decoration:none;border-radius:8px;padding:7px 13px;font-size:13px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0 8px;letter-spacing:-.7px}header p{color:#d4e7eb;margin:0}main{padding:20px 18px 28px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 16px;box-shadow:0 4px 18px #12334708}h2{font-size:20px;margin:0 0 15px}h3{font-size:15px;color:var(--teal);margin:0 0 10px}.top-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.top-grid .panel{min-width:0}label{display:block;font-size:13px;font-weight:650;margin:0 0 5px}input,textarea,select,button{font:inherit}input,textarea,select{width:100%;min-width:0;border:1px solid #b7c9d0;background:white;color:var(--ink);border-radius:8px;padding:9px 10px}textarea{resize:vertical;min-height:65px;font-family:ui-monospace,monospace;font-size:13px}input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #80c5c0;outline-offset:2px}.fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}.hint{font-size:12px;margin:8px 0;color:var(--muted)}button{background:#fff;border:1px solid #b7c9d0;color:var(--ink);border-radius:8px;padding:10px 13px;font-weight:650;cursor:pointer}button.primary{background:var(--teal);color:#fff;border-color:var(--teal)}button:hover{filter:brightness(.97)}.budget-header,.budget-row{display:grid;grid-template-columns:minmax(100px,1.25fr) minmax(180px,1.7fr) minmax(80px,.8fr) minmax(67px,.6fr) minmax(68px,.67fr) minmax(85px,.85fr) minmax(80px,.8fr) 55px;gap:8px;align-items:start}.budget-header{font-size:12px;font-weight:700;color:#426171;padding:0 0 7px}.budget-row{padding:12px 0;border-top:1px solid var(--line)}.budget-row input,.budget-row select{font-size:13px;padding:9px 7px;min-height:40px}.budget-row .mobile-label{display:none}.budget-row small{display:block;font-size:11px;color:var(--muted);line-height:1.3;margin-top:4px;min-height:26px}.out{display:block;font-size:14px;overflow-wrap:anywhere;padding:9px 0;font-variant-numeric:tabular-nums}.delete{width:100%;padding:8px 4px;color:#873b31;font-size:12px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{min-width:0;background:#e9f5f2;border:1px solid #d6e9e3;border-radius:12px;padding:16px}.metric small{font-size:13px;color:#466773}.metric strong{display:block;color:var(--teal);font-size:clamp(24px,4vw,36px);font-weight:780;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;line-height:1.2;margin:6px 0}.statement{background:#f1f5f7;border-radius:9px;padding:13px;margin:12px 0}.statement strong{font-size:20px;display:block;overflow-wrap:anywhere}.extra{display:grid;grid-template-columns:1fr 1fr;gap:8px}.extra div{padding:9px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}.extra b{display:block;font-size:15px;color:var(--ink);overflow-wrap:anywhere}.bar-item{display:grid;grid-template-columns:minmax(90px,1.3fr) minmax(90px,2fr) 65px;gap:10px;align-items:center;font-size:13px;margin:9px 0}.bar-item span:first-child{overflow-wrap:anywhere}.track{height:11px;background:#eaf0f2;border-radius:8px;overflow:hidden}.track i{display:block;height:100%;background:#188079;border-radius:8px}.percent{text-align:right;font-variant-numeric:tabular-nums}.notice,.error{padding:10px 12px;border-radius:8px;font-size:13px;margin:10px 0;background:#fff4e4;color:#78511f}.error{background:#fcebe7;color:#902d20}.notes li{margin:7px 0;color:#405867;font-size:14px}.notes ul{padding-left:21px}.notes a{display:inline-block;color:var(--teal);margin:0 14px 6px 0}.footer{text-align:center;font-size:12px;color:var(--muted);padding:0 20px 18px}#status,#repeatStatus{color:var(--teal);font-size:12px;min-height:15px}[hidden]{display:none!important}@media(max-width:850px){.top-grid{grid-template-columns:1fr}.budget-header{display:none}.budget-row{grid-template-columns:1fr 1fr;gap:9px;padding:14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px}.budget-row .mobile-label{display:block;margin:0 0 3px;font-size:12px}.budget-row .comp-name,.budget-row .comp-method{grid-column:1/-1}.budget-row .delete{width:auto;grid-column:1/-1;justify-self:end}.budget-row small{min-height:0}.out{padding:2px 0}}@media(max-width:480px){main{padding:12px 10px}.panel{padding:14px}header{padding:20px 14px 24px}.fields{grid-template-columns:1fr 1fr}.fields>div:first-child{grid-column:1/-1}.resultgrid,.extra{grid-template-columns:1fr}.bar-item{grid-template-columns:minmax(72px,1fr) minmax(70px,1.5fr) 60px;gap:6px}}@media print{body{background:white}header{background:#fff;color:var(--navy);padding:8px 0}header p,.brand{color:var(--ink)}.lang,.actions,.delete,.footer,#repeat-panel,#sl-ga4-panel,#sl-ga4-settings-wrap,#status{display:none!important}.panel{box-shadow:none;break-inside:avoid}.budget-header,.budget-row{grid-template-columns:1.25fr 1.7fr .8fr .6fr .67fr .85fr .8fr}.budget-row input,.budget-row select{border:none;padding:3px 0}.budget-row .mobile-label{display:none}main{padding:0}}</style><style id="sl-ga4-css">
+#sl-ga4-panel {position:fixed;z-index:2147483000;bottom:16px;right:16px;width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:18px;background:#fff;color:#203646;border:1px solid #c6d4db;border-radius:12px;box-shadow:0 4px 24px #14394e26;font:14px/1.55 system-ui,sans-serif;text-align:left}
+#sl-ga4-panel[hidden]{display:none!important}
+#sl-ga4-panel p{margin:8px 0 12px;color:#405763;font:inherit}
+#sl-ga4-panel strong{font-size:16px}
+#sl-ga4-panel a{color:#17676b;text-decoration:underline}
+#sl-ga4-panel button,#sl-ga4-settings{cursor:pointer;font:inherit;border:1px solid #b9cbd0;border-radius:8px;background:#fff;color:#14394e;padding:9px 14px;min-height:38px;width:auto;max-width:100%;margin:0;box-sizing:border-box}
+#sl-ga4-panel button#sl-ga4-yes{background:#146b70;color:white;border-color:#146b70}
+#sl-ga4-buttons{display:flex;gap:8px;flex-wrap:wrap}
+#sl-ga4-settings-wrap{text-align:center;padding:10px 16px 24px}
+#sl-ga4-settings{font-size:12px}
+@media print{#sl-ga4-panel,#sl-ga4-settings-wrap{display:none!important}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}</style></head><body>
+<header><div class="wrap"><div class="top"><span class="brand">QUALITY ENGINEERING TOOLS</span><a class="lang" href="./index.html" data-t="lang">한국어</a></div><h1 data-t="title">Measurement Uncertainty Calculator</h1><p data-t="desc">Calculate Type A and Type B components, build an uncertainty budget and estimate combined and expanded uncertainty.</p></div></header>
+<main><div class="top-grid"><section class="panel"><h2 data-t="setup">Measurement result &amp; coverage factor</h2><div class="fields"><div><label for="value" data-t="value">Corrected measurement result (y)</label><input id="value" type="number" step="any" value="10.002"></div><div><label for="unit" data-t="unit">Result unit</label><input id="unit" value="mm" maxlength="20"></div><div><label for="k" data-t="k">Coverage factor (k)</label><input id="k" type="number" step="any" value="2" min="0"></div></div><p class="hint" data-t="kNote">k = 2 is illustrative. Actual coverage depends on the distribution and effective degrees of freedom.</p></section>
+<section class="panel" id="repeat-panel"><h2 data-t="repeat">Type A from repeated measurements</h2><label class="sr-only" for="repeat">Repeated measurements</label><textarea id="repeat" rows="2" spellcheck="false" placeholder="10.001, 10.004, 10.000, 10.003, 10.002"></textarea><p class="hint" data-t="repeatNote">Separate independent repeated measurements of one measurand with commas, spaces or newlines. The button applies the mean and adds or updates its Type A uncertainty component. Check for double counting with other Type A components.</p><button type="button" id="apply" data-t="repeatApply">Apply Type A component</button><p id="repeatStatus" role="status"></p></section></div>
+<section class="panel"><h2 data-t="budget">Uncertainty budget</h2><div class="budget-header"><span data-t="source">Component</span><span data-t="method">Evaluation / distribution</span><span data-t="input">Input magnitude</span><span data-t="param">n or k</span><span data-t="sens">Sensitivity cᵢ</span><span data-t="standard">Standard uncertainty uᵢ</span><span data-t="contrib">|cᵢuᵢ|</span><span></span></div><div id="budget"></div><div class="actions"><button type="button" id="add" data-t="add">Add component</button><button class="primary" type="button" id="calc" data-t="calc">Calculate uncertainty</button><button type="button" id="reset" data-t="reset">Restore example</button></div><p id="error" class="error" role="alert" hidden></p></section>
+<section class="panel"><h2 data-t="results">Uncertainty results</h2><div id="results" aria-live="polite"><div class="resultgrid"><div class="metric"><small data-t="combined">Combined standard uncertainty (u_c)</small><strong id="uc">—</strong></div><div class="metric"><small data-t="expanded">Expanded uncertainty (U)</small><strong id="u">—</strong></div></div><div class="statement"><span data-t="statement">Measurement result</span><strong id="statement">—</strong></div><div class="extra"><div><span data-t="interval">Coverage interval (y ± U)</span><b id="interval">—</b></div><div><span data-t="rel">Relative expanded uncertainty</span><b id="rel">—</b></div></div><p class="notice" id="zero" hidden data-t="zero">Combined uncertainty is zero; contributions are undefined. Check that uncertainty components have not been omitted.</p><h3 style="margin-top:20px" data-t="component">Variance contribution by component</h3><div id="bars"></div><div class="actions"><button type="button" id="copy" data-t="copy">Copy results</button><button type="button" id="csv" data-t="csv">Export budget CSV</button><button type="button" id="print" data-t="print">Print / save PDF</button><button type="button" id="link" data-t="link">Copy page link</button></div><p id="status" role="status"></p></div></section>
+<section class="panel notes"><h2 data-t="rules">Calculation method &amp; limitations</h2><ul id="rules"></ul><a href="https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty" target="_blank" rel="noopener noreferrer" data-t="ref">Reference: NIST TN 1297</a><a href="https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf" target="_blank" rel="noopener noreferrer" data-t="ref2">Reference: JCGM 100:2008 (GUM)</a></section></main><footer class="footer"><span data-t="status">Reference estimates · Free · No signup</span><p data-t="privacy">Measurement values and uncertainty budgets are processed in your browser, not transmitted to a server. Visitor analytics are collected only with consent.</p></footer>
+<script>const T={"title": "Measurement Uncertainty Calculator", "desc": "Calculate Type A and Type B components, build an uncertainty budget and estimate combined and expanded uncertainty.", "lang": "한국어", "setup": "Measurement result & coverage factor", "value": "Corrected measurement result (y)", "unit": "Result unit", "k": "Coverage factor (k)", "kNote": "k = 2 is illustrative. Actual coverage depends on the distribution and effective degrees of freedom.", "repeat": "Type A from repeated measurements", "repeatNote": "Separate independent repeated measurements of one measurand with commas, spaces or newlines. The button applies the mean and adds or updates its Type A uncertainty component. Check for double counting with other Type A components.", "repeatApply": "Apply Type A component", "repeatStats": "Repeat measurement statistics", "repeatOK": "Repeatability component applied to the budget.", "repeatName": "Repeated measurements", "budget": "Uncertainty budget", "source": "Component", "method": "Evaluation / distribution", "input": "Input magnitude", "param": "n or k", "sens": "Sensitivity cᵢ", "standard": "Standard uncertainty uᵢ", "contrib": "|cᵢuᵢ|", "share": "Share", "remove": "Remove", "add": "Add component", "calc": "Calculate uncertainty", "reset": "Restore example", "results": "Uncertainty results", "combined": "Combined standard uncertainty (u_c)", "expanded": "Expanded uncertainty (U)", "statement": "Measurement result", "interval": "Coverage interval (y ± U)", "rel": "Relative expanded uncertainty", "component": "Variance contribution by component", "copy": "Copy results", "csv": "Export budget CSV", "print": "Print / save PDF", "link": "Copy page link", "rules": "Calculation method & limitations", "ref": "Reference: NIST TN 1297", "ref2": "Reference: JCGM 100:2008 (GUM)", "privacy": "Measurement values and uncertainty budgets are processed in your browser, not transmitted to a server. Visitor analytics are collected only with consent.", "bad": "Enter a valid measurement result and positive coverage factor.", "badRow": "Check the component magnitude, sensitivity and n/k.", "badData": "Enter at least two valid numbers (maximum 10,000).", "overflow": "Values are too large to calculate reliably.", "empty": "Add at least one uncertainty component.", "zero": "Combined uncertainty is zero; contributions are undefined. Check that uncertainty components have not been omitted.", "done": "Copied.", "fail": "Clipboard unavailable. Use CSV export instead.", "aName": "Repeatability", "calName": "Calibration certificate", "resName": "Display resolution", "envName": "Environmental effect", "newName": "Additional component", "sampleSD": "Sample standard deviation s", "half": "Half-width a (±a)", "full": "Full resolution step d", "unc": "Standard uncertainty (1σ)", "exp": "Certificate expanded uncertainty U", "count": "Number of repeats n", "cover": "Certificate coverage factor k", "none": "Not applicable", "typeA": "Type A · uncertainty of mean (s/√n)", "stdA": "Type A · supplied standard uncertainty", "stdB": "Type B · normal standard uncertainty", "normal": "Type B · normal expanded uncertainty (U/k)", "rect": "Type B · rectangular (±a)", "tri": "Type B · triangular (±a)", "resolution": "Type B · resolution (full step d)", "status": "Reference estimates · Free · No signup", "instructions": ["Type A mean: use sample SD s and independent repeated observations n to obtain u = s/√n. For a single reading do not use the standard error of the mean.", "Type B: use a normal standard uncertainty as supplied; expanded uncertainty U/k; rectangular half-width a/√3; triangular half-width a/√6; full resolution step d/√12.", "Sensitivity cᵢ transforms each input quantity into the measurement result unit. Determine it from the measurement model, e.g. by partial differentiation.", "For independent or uncorrelated components and appropriate linearization, u_c = √Σ(cᵢuᵢ)² and U = k·u_c. Correlation and covariance are not included.", "Apply corrections for recognized systematic effects first. Effective degrees of freedom, automatic selection of k, nonlinear models and Monte Carlo are not supported. k=2 does not always imply 95% coverage.", "This supports budget preparation; it is not a calibration/test certificate or conformity decision. Review all significant components, units and evaluation methods."]};'use strict';
+const $=id=>document.getElementById(id);
+const METHODS={typeA:{label:'typeA',mag:'sampleSD',param:'count',div:(x,p)=>x/Math.sqrt(p)},stdA:{label:'stdA',mag:'unc',param:null,div:x=>x},stdB:{label:'stdB',mag:'unc',param:null,div:x=>x},normal:{label:'normal',mag:'exp',param:'cover',div:(x,p)=>x/p},rect:{label:'rect',mag:'half',param:null,div:x=>x/Math.sqrt(3)},tri:{label:'tri',mag:'half',param:null,div:x=>x/Math.sqrt(6)},resolution:{label:'resolution',mag:'full',param:null,div:x=>x/Math.sqrt(12)}};
+const num=v=>typeof v==='number'?v:(String(v).trim()===''?NaN:Number(v));
+const finite=x=>Number.isFinite(x)&&Math.abs(x)<1e100;
+function component(row){
+ const method=METHODS[row.method],x=num(row.x),p=num(row.p),c=num(row.c);
+ if(!method||!finite(x)||x<0||!finite(c)|| (method.param&&(!finite(p)||p<=0))||(row.method==='typeA'&&(!Number.isInteger(p)||p<2)))throw Error(T.badRow);
+ const u=method.div(x,p),q=Math.abs(c*u);
+ if(!finite(u)||!finite(q))throw Error(T.overflow);
+ return {...row,x,p:method.param?p:null,c,u,q};
+}
+function solve(y,k,unit,rows){
+ if(!finite(y)||!finite(k)||k<=0)throw Error(T.bad);
+ if(!rows.length)throw Error(T.empty);
+ const components=rows.map(component),uc=Math.hypot(...components.map(r=>r.q)),U=k*uc;
+ if(!finite(uc)||!finite(U)||!finite(y-U)||!finite(y+U))throw Error(T.overflow);
+ for(let row of components)row.share=uc===0?null:100*(row.q/uc)**2;
+ return {y,k,unit,components,uc,U,low:y-U,high:y+U,rel:y===0?null:100*U/Math.abs(y)};
+}
+function repeats(text){
+ const tokens=text.trim().split(/[\s,;]+/).filter(Boolean);
+ if(tokens.length<2||tokens.length>10000||tokens.some(t=>!/^[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?$/.test(t)))throw Error(T.badData);
+ let n=0,m=0,m2=0;
+ for(const t of tokens){const v=Number(t);if(!finite(v))throw Error(T.badData);n++;let d=v-m;m+=d/n;m2+=d*(v-m)}
+ const sd=Math.sqrt(Math.max(0,m2)/(n-1));if(!finite(sd)||!finite(m))throw Error(T.overflow);
+ return {n,m,sd,u:sd/Math.sqrt(n)};
+}
+const fmt=v=>v===null||!Number.isFinite(v)?'—':v!==0&&(Math.abs(v)<1e-5||Math.abs(v)>=1e7)?v.toExponential(5):Number(v.toPrecision(7)).toString();
+const pct=v=>v===null||!Number.isFinite(v)?'—':v.toFixed(2)+'%';
+const make=(tag,cls,text)=>{let el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el};
+let rows=[],idSeq=0,last=null,autoId=null;
+function field(title,el,cls=''){let w=make('div',cls),l=make('label','mobile-label',title);l.htmlFor=el.id;w.append(l,el);return w}
+function numberInput(id,value){let el=make('input');el.type='number';el.step='any';el.id=id;el.value=value;return el}
+function addRow(data={}){
+ if(rows.length>=100)return;
+ const row={id:++idSeq,name:data.name??T.newName,method:data.method??'stdB',x:data.x??0,p:data.p??2,c:data.c??1};
+ const wrap=make('div','budget-row');wrap.dataset.id=row.id;
+ const name=make('input');name.type='text';name.id='name'+row.id;name.maxLength=80;name.value=row.name;name.setAttribute('aria-label',T.source);
+ const method=make('select');method.id='method'+row.id;method.setAttribute('aria-label',T.method);
+ Object.entries(METHODS).forEach(([key,info])=>{let opt=make('option','',T[info.label]);opt.value=key;method.append(opt)});method.value=row.method;
+ const x=numberInput('x'+row.id,row.x),p=numberInput('p'+row.id,row.p),c=numberInput('c'+row.id,row.c);x.min='0';p.min='0';
+ x.setAttribute('aria-label',T.input);p.setAttribute('aria-label',T.param);c.setAttribute('aria-label',T.sens);
+ const sx=make('small'),sp=make('small'),standard=make('strong','out','—'),contrib=make('strong','out','—');
+ standard.id='std'+row.id;contrib.id='con'+row.id;
+ const mag=field(T.input,x),param=field(T.param,p);mag.append(sx);param.append(sp);
+ const del=make('button','delete',T.remove);del.type='button';del.setAttribute('aria-label',T.remove+' '+row.name);
+ wrap.append(field(T.source,name,'comp-name'),field(T.method,method,'comp-method'),mag,param,field(T.sens,c),field(T.standard,standard),field(T.contrib,contrib),del);
+ $('budget').append(wrap);rows.push(row);
+ function update(){const info=METHODS[method.value];sx.textContent=T[info.mag];p.disabled=!info.param;sp.textContent=info.param?T[info.param]:T.none;p.step=method.value==='typeA'?'1':'any';if(method.value==='typeA')p.min='2';else p.min='0'}
+ method.addEventListener('change',()=>{update();calculate()});name.addEventListener('input',calculate);for(let el of [x,p,c])el.addEventListener('input',calculate);
+ del.onclick=()=>{rows=rows.filter(v=>v.id!==row.id);if(autoId===row.id)autoId=null;wrap.remove();calculate()};update();
+ return row;
+}
+const readRows=()=>rows.map(r=>({id:r.id,name:$('name'+r.id).value.trim()||T.newName,method:$('method'+r.id).value,x:$('x'+r.id).value,p:$('p'+r.id).value,c:$('c'+r.id).value}));
+function reset(){
+ rows=[];autoId=null;idSeq=0;$('budget').replaceChildren();$('value').value='10.002';$('unit').value='mm';$('k').value='2';$('repeat').value='';$('repeatStatus').textContent='';
+ addRow({name:T.aName,method:'typeA',x:.003,p:5,c:1});addRow({name:T.calName,method:'normal',x:.004,p:2,c:1});addRow({name:T.resName,method:'resolution',x:.001,c:1});addRow({name:T.envName,method:'rect',x:.002,c:1});calculate();
+}
+function calculate(){
+ try{last=solve(num($('value').value),num($('k').value),$('unit').value.trim(),readRows());$('error').hidden=true;$('results').hidden=false;
+ const r=last,unit=r.unit?' '+r.unit:'';
+ $('uc').textContent=fmt(r.uc)+unit;$('u').textContent=fmt(r.U)+unit;$('statement').textContent=fmt(r.y)+' ± '+fmt(r.U)+unit+' (k = '+fmt(r.k)+')';$('interval').textContent=fmt(r.low)+' – '+fmt(r.high)+unit;$('rel').textContent=pct(r.rel);$('zero').hidden=r.uc!==0;
+ $('bars').replaceChildren();
+ for(const a of r.components){$('std'+a.id).textContent=fmt(a.u);$('con'+a.id).textContent=fmt(a.q);let bar=make('div','bar-item'),track=make('div','track'),fill=make('i');fill.style.width=(a.share??0)+'%';track.append(fill);bar.append(make('span','',a.name),track,make('span','percent',pct(a.share)));$('bars').append(bar)}
+ }catch(e){last=null;$('error').textContent=e.message||T.bad;$('error').hidden=false;$('results').hidden=true;for(let r of rows){$('std'+r.id).textContent='—';$('con'+r.id).textContent='—'}}
+}
+function applyRepeat(){
+ try{const a=repeats($('repeat').value);$('value').value=String(Number(a.m.toPrecision(15)));
+ // Reuse the initial repeatability row to avoid silently double-counting the example.
+ let row=rows.find(r=>r.id===autoId)||rows.find(r=>$('method'+r.id).value==='typeA'&&$('name'+r.id).value===T.aName);
+ if(!row)row=addRow({name:T.repeatName,method:'typeA',x:a.sd,p:a.n,c:1});
+ if(!row)throw Error(T.badRow);
+ autoId=row.id;$('name'+row.id).value=T.repeatName;$('method'+row.id).value='typeA';$('x'+row.id).value=String(a.sd);$('p'+row.id).value=String(a.n);$('c'+row.id).value='1';$('method'+row.id).dispatchEvent(new Event('change'));$('repeatStatus').textContent=T.repeatOK+' n='+a.n+', s='+fmt(a.sd)+', u='+fmt(a.u);calculate();
+ }catch(e){$('repeatStatus').textContent=e.message}
+}
+function tableData(){
+ if(!last)return [];
+ const r=last;return [[T.value,fmt(r.y),T.unit,r.unit,T.k,fmt(r.k)],[T.combined,fmt(r.uc),T.expanded,fmt(r.U),T.rel,pct(r.rel)],[],[T.source,T.method,T.input,T.param,T.sens,T.standard,T.contrib,T.share],...r.components.map(a=>[a.name,T[METHODS[a.method].label],fmt(a.x),a.p===null?'':fmt(a.p),fmt(a.c),fmt(a.u),fmt(a.q),pct(a.share)])];
+}
+async function copy(text){try{await navigator.clipboard.writeText(text);$('status').textContent=T.done}catch(e){$('status').textContent=T.fail}}
+function csvCell(v){let s=String(v);if(/^\s*[=+@-]/.test(s)&&!/^[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?%?$/i.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+function init(){
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=T[el.dataset.t]);for(const s of T.instructions)$('rules').append(make('li','',s));
+ $('add').onclick=()=>{addRow();calculate()};$('calc').onclick=calculate;$('reset').onclick=reset;$('apply').onclick=applyRepeat;
+ for(const id of ['value','unit','k'])$(id).addEventListener('input',calculate);
+ $('copy').onclick=()=>last&&copy(tableData().map(a=>a.join('\t')).join('\n'));
+ $('csv').onclick=()=>{if(!last)return;let csv='\ufeff'+tableData().map(a=>a.map(csvCell).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const link=make('a');link.href=url;link.download='measurement-uncertainty-budget.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+ $('print').onclick=()=>window.print();$('link').onclick=()=>copy(document.querySelector('link[rel=canonical]').href);reset();
+}
+init();
+</script><div id="sl-ga4-settings-wrap"><button id="sl-ga4-settings" type="button">Visitor analytics settings</button></div>
+<div id="sl-ga4-panel" role="region" aria-labelledby="sl-ga4-title" hidden>
+<strong id="sl-ga4-title">Optional visitor analytics</strong>
+<p>We use Google Analytics to understand visits and improve this site only if you consent. Calculator inputs and calculated results are not sent. Google may process cookies and device or browser information. You can change your choice at any time. <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener noreferrer">How Google uses data</a></p>
+<div id="sl-ga4-buttons"><button id="sl-ga4-yes" type="button">Allow analytics</button><button id="sl-ga4-no" type="button">Decline</button></div>
+</div>
+<script id="sl-ga4-script">
+(function(){
+'use strict';
+const id='G-GMFG57W4MH', key='smart-life-tools-analytics-v1';
+const page="https://hoonkj.github.io/measurement-uncertainty-calculator/en.html", title="Measurement Uncertainty Calculator | Quality Engineering Tools";
+const panel=document.getElementById('sl-ga4-panel');
+let started=false;
+function read(){try{return localStorage.getItem(key)}catch(e){return null}}
+function save(choice){try{localStorage.setItem(key,choice)}catch(e){}}
+function sanitizedPage(){
+ const url=new URL(page), query=new URLSearchParams(location.search);
+ const allowed={utm_source:['threads','naver','instagram','google','producthunt','reddit','hackernews','chatgpt'],utm_medium:['social','blog','organic','referral'],utm_campaign:['portal','launch']};
+ for(const name of Object.keys(allowed)){
+  const value=query.get(name);
+  if(allowed[name].includes(value))url.searchParams.set(name,value);
+ }
+ return url.href;
+}
+function sanitizedReferrer(){
+ try{const ref=new URL(document.referrer);return ['https:','http:'].includes(ref.protocol)?ref.origin+'/':''}catch(e){return ''}
+}
+function start(){
+ if(started)return;
+ started=true;
+ window['ga-disable-'+id]=false;
+ window.dataLayer=window.dataLayer||[];
+ function gtag(){window.dataLayer.push(arguments)}
+ gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ gtag('js',new Date());
+ gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:sanitizedPage(),page_referrer:sanitizedReferrer(),page_title:title});
+ gtag('event','page_view',{page_location:sanitizedPage(),page_referrer:sanitizedReferrer(),page_title:title,send_to:id});
+ const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(tag);
+}
+function setChoice(choice){
+ save(choice);
+ panel.hidden=true;
+ if(choice==='yes'){start();return}
+ window['ga-disable-'+id]=true;
+ if(started)location.reload();
+}
+const choice=read();
+window['ga-disable-'+id]=choice!=='yes';
+if(choice==='yes')start();
+else if(choice!=='no')panel.hidden=false;
+document.getElementById('sl-ga4-yes').addEventListener('click',()=>setChoice('yes'));
+document.getElementById('sl-ga4-no').addEventListener('click',()=>setChoice('no'));
+document.getElementById('sl-ga4-settings').addEventListener('click',()=>{panel.hidden=false;document.getElementById('sl-ga4-yes').focus()});
+window.addEventListener('storage',e=>{
+ if(e.key!==key&&e.key!==null)return;
+ const choice=read();
+ if(choice==='yes'){panel.hidden=true;start()}
+ else{window['ga-disable-'+id]=true;if(started)location.reload();else panel.hidden=choice==='no'}
+});
+})();
+</script></body></html>
